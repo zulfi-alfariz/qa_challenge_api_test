@@ -1,0 +1,14 @@
+testType,description,email,password,tokenStatus,invoiceId,expectedStatus
+login,[Pos] Valid Login,admin@example.com,password123,empty,empty,200
+login,[Neg] Invalid Email Format,invalid-format,password123,empty,empty,400
+login,[Neg] Wrong Password,admin@example.com,salah123,empty,empty,401
+login,[Neg] Empty Payload,empty,empty,empty,empty,400
+getList,[Pos] With Valid Token,empty,empty,valid,empty,200
+getList,[Neg] No Token,empty,empty,empty,empty,401
+getList,[Neg] Invalid Token,empty,empty,invalid,empty,401
+getDetail,[Pos] Valid ID,empty,empty,valid,inv_001,200
+getDetail,[Neg] ID Not Found,empty,empty,valid,inv_999,404
+getDetail,[Neg] Invalid ID Format,empty,empty,valid,abc,400
+unbilled,[Pos] Valid Token,empty,empty,valid,empty,200
+unbilled,[Neg] No Token,empty,empty,empty,empty,401
+unbilled,[Neg] Invalid Token,empty,empty,invalid,empty,401
